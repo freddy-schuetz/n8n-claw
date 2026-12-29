@@ -1,7 +1,9 @@
 FROM python:3.12-slim
 
+# libatomic1: the Node.js runtime bundled with Playwright needs it, and the slim image does not ship it.
 RUN apt-get update && apt-get install -y --no-install-recommends \
     curl \
+    libatomic1 \
     && rm -rf /var/lib/apt/lists/*
 
 WORKDIR /app
