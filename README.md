@@ -930,7 +930,7 @@ The agent understands more than just text — send voice messages, photos, docum
 | Media type | What happens | Requires |
 |---|---|---|
 | **Voice messages** | Transcribed via OpenAI Whisper, then processed as text | OpenAI API Key |
-| **Photos** | Analyzed via OpenAI Vision (GPT-4o-mini), description passed to agent. Original stored in File Bridge for later use. | OpenAI API Key |
+| **Photos** | Analyzed via OpenAI Vision (`gpt-6.1-terra`), description passed to agent. Original stored in File Bridge for later use. | OpenAI API Key |
 | **Documents (PDF)** | Text extracted via n8n's built-in PDF parser, passed to agent. Original stored in File Bridge for later use. | — (built-in) |
 | **Location** | Converted to coordinates text, agent responds with context | — (built-in) |
 
@@ -947,7 +947,7 @@ When you send a document or photo, the agent extracts text/description for the c
 - Cloud service skills with `download_file` handle authentication automatically — the agent downloads the file, stores it in the File Bridge, and delivers it to Telegram
 
 > *[send a voice message]* — automatically transcribed and answered
-> *[send a photo]* — "What do you see?" — analyzed by GPT-4o-mini Vision, original stored for tool use
+> *[send a photo]* — "What do you see?" — analyzed by OpenAI Vision, original stored for tool use
 > *[send a PDF]* — text extracted and analyzed, original stored for tool use
 > *[share location]* — agent responds with location context
 
@@ -1192,7 +1192,7 @@ WhatsApp media downloads work differently from Telegram. Instead of a built-in "
 1. Get the media URL: `GET https://graph.facebook.com/v21.0/{media-id}` (with auth header)
 2. Download the file from the returned URL
 
-The existing voice transcription (Whisper) and photo analysis (GPT-4o Vision) nodes work the same once you have the file — only the download step changes.
+The existing voice transcription (Whisper) and photo analysis (OpenAI Vision) nodes work the same once you have the file — only the download step changes.
 
 > This is an advanced customization. If you run into issues, ask in [Discussions](https://github.com/freddy-schuetz/n8n-claw/discussions).
 

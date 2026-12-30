@@ -950,8 +950,8 @@
         "modelId": {
           "__rl": true,
           "mode": "list",
-          "value": "gpt-4o-mini",
-          "cachedResultName": "GPT-4O-MINI"
+          "value": "gpt-6.1-terra",
+          "cachedResultName": "GPT-6.1-TERRA"
         },
         "text": "={{ $('Telegram Trigger').first().json.message.caption || 'Describe this image in detail.' }}",
         "inputType": "base64",
